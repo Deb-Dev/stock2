@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intraday Volatility Prediction System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Intraday Volatility Prediction System</h1>
+            <nav>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#data">Data Management</a>
+                <a href="#config">Configuration</a>
+                <a href="#pipeline">Pipeline</a>
+                <a href="#trading">Trading Simulation</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section">
+                <h2>Dashboard</h2>
+                <div class="status-grid">
+                    <div class="status-card">
+                        <h3>Data Collection</h3>
+                        <div id="data-status">Loading...</div>
+                    </div>
+                    <div class="status-card">
+                        <h3>Model Status</h3>
+                        <div id="model-status">Loading...</div>
+                    </div>
+                    <div class="status-card">
+                        <h3>Recent Jobs</h3>
+                        <div id="recent-jobs">Loading...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Management Section -->
+            <section id="data" class="section">
+                <h2>Data Management</h2>
+                <div class="form-group">
+                    <label>Symbol:</label>
+                    <select id="data-symbol">
+                        <option value="IONQ">IONQ</option>
+                        <option value="QBTS">QBTS</option>
+                        <option value="ACHR">ACHR</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Start Date:</label>
+                    <input type="date" id="data-start-date" value="2025-08-01">
+                </div>
+                <div class="form-group">
+                    <label>End Date:</label>
+                    <input type="date" id="data-end-date" value="2025-08-31">
+                </div>
+                <button onclick="fetchData()">Fetch Data</button>
+                <button onclick="checkDataStatus()">Check Status</button>
+                
+                <div id="data-status-display" class="status-display"></div>
+            </section>
+
+            <!-- Configuration Section -->
+            <section id="config" class="section">
+                <h2>Configuration</h2>
+                <div id="config-editor">
+                    <p>Loading configuration...</p>
+                </div>
+                <button onclick="loadConfig()">Load Config</button>
+                <button onclick="saveConfig()">Save Config</button>
+                <button onclick="validateConfig()">Validate Only</button>
+                <div id="config-status" class="status-display"></div>
+            </section>
+
+            <!-- Pipeline Section -->
+            <section id="pipeline" class="section">
+                <h2>Pipeline Execution</h2>
+                <div class="form-group">
+                    <label>Symbol:</label>
+                    <select id="pipeline-symbol">
+                        <option value="IONQ">IONQ</option>
+                        <option value="QBTS">QBTS</option>
+                        <option value="ACHR">ACHR</option>
+                    </select>
+                </div>
+                <div class="pipeline-buttons">
+                    <button onclick="runPhase('features')">Build Features</button>
+                    <button onclick="runPhase('labels')">Generate Labels</button>
+                    <button onclick="runPhase('baselines')">Train Baselines</button>
+                    <button onclick="runPhase('cnn')">Train CNN</button>
+                </div>
+                <div id="pipeline-status" class="status-display"></div>
+            </section>
+
+            <!-- Trading Simulation Section -->
+            <section id="trading" class="section">
+                <h2>Trading Simulation</h2>
+                <div class="form-group">
+                    <label>Symbol:</label>
+                    <select id="trading-symbol">
+                        <option value="IONQ">IONQ</option>
+                        <option value="QBTS">QBTS</option>
+                        <option value="ACHR">ACHR</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Test Date:</label>
+                    <input type="date" id="trading-date" value="2025-09-03">
+                </div>
+                <div class="form-group">
+                    <label>Initial Capital:</label>
+                    <input type="number" id="trading-capital" value="100000" step="1000">
+                </div>
+                <div class="form-group">
+                    <label>Probability Threshold:</label>
+                    <input type="number" id="trading-threshold" value="0.4" step="0.05" min="0" max="1">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="trading-auto-download" checked>
+                        Automatically download missing test data
+                    </label>
+                </div>
+                <button onclick="runBacktest()">Run Backtest</button>
+                
+                <div id="backtest-results" class="results-display"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js?v=2"></script>
+</body>
+</html>
